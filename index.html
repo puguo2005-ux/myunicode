@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>活字标本志 · Unicode 17.0 交互式字符典藏</title>
+  <meta name="description" content="Unicode 17.0 交互式字符典藏 · 342 字符区块 · 158,975 标准字形检索、文本透视拆解、手绘找字、花体字生成与透明 PNG/SVG 导出。" />
+  <meta name="theme-color" content="#C83E2B" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="活字标本志 · Unicode 17.0 交互式字符典藏" />
+  <meta property="og:description" content="收录全部 342 个区块与 158,975 个 Unicode 17.0 字符。支持中英双语检索、点击即复制、文本透视、手绘找字与矢量图标导出。" />
+  <meta property="og:image" content="./assets/og-cover.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="活字标本志 · Glyph Atlas (Unicode 17.0)" />
+  <meta name="twitter:description" content="Explore all 342 Unicode 17.0 blocks and 158,975 characters interactively." />
+  <meta name="twitter:image" content="./assets/og-cover.png" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="./assets/icon-192.png" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%23C83E2B'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='%23F6F4EE' font-family='Georgia,serif' font-size='36' font-weight='bold'%3E字%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./assets/styles.css" />
+</head>
+<body class="view-landing">
+  <!-- 全站共享底层动态活字星图画布、氛围光晕、纸纹噪点与跟随柔光 -->
+  <canvas id="constellation-canvas" class="constellation-canvas"></canvas>
+  <div class="ambient-aura" aria-hidden="true"></div>
+  <div class="paper-grain-layer" aria-hidden="true"></div>
+  <div class="landing-spotlight" aria-hidden="true"></div>
+
+  <!-- ==================== 1. 起始页 LANDING VIEW ==================== -->
+  <section id="landing-view" class="landing-view" aria-label="Landing">
+    <header class="landing-topbar">
+      <div class="brand-mark">
+        <span class="seal-stamp" aria-hidden="true">字</span>
+        <div class="brand-text">
+          <span class="brand-kicker" data-i18n="brand_kicker">THE UNICODE STANDARD · EDITION 17.0</span>
+          <span class="brand-sub" data-i18n="brand_sub">活字标本志 · 交互式字符典藏</span>
+        </div>
+      </div>
+      <div class="landing-topbar-actions">
+        <span class="canvas-hint" data-i18n="canvas_hint">移动鼠标唤醒字阵 · 点击触发墨迹波纹</span>
+        <button id="landing-fav-btn" class="icon-pill-btn hidden" type="button" data-i18n-title="fav_nav" title="我的收藏">
+          <span style="color:var(--accent)">★</span>
+          <span data-i18n="landing_fav_btn">我的收藏</span>
+          <span id="landing-fav-count" class="count-pill">0</span>
+        </button>
+        <div class="tools-menu-wrap" id="landing-tools-wrap">
+          <button id="landing-tools-btn" class="icon-pill-btn" type="button" aria-expanded="false">
+            <span data-i18n="tools_menu">工具箱 ▾</span>
+          </button>
+          <div id="landing-tools-dropdown" class="tools-dropdown hidden" role="menu">
+            <button class="tool-menu-item" type="button" data-tool="xray">
+              <span class="tm-ico">⌖</span>
+              <div>
+                <div class="tm-title" data-i18n="tool_xray_title">文本透视器</div>
+                <div class="tm-desc" data-i18n="tool_xray_desc">检测并清理隐形字符与同形混淆字</div>
+              </div>
+            </button>
+            <button class="tool-menu-item" type="button" data-tool="fancy">
+              <span class="tm-ico">𝔉</span>
+              <div>
+                <div class="tm-title" data-i18n="tool_fancy_title">花体字生成器</div>
+                <div class="tm-desc" data-i18n="tool_fancy_desc">11 种 Unicode 艺术字体实时转换</div>
+              </div>
+            </button>
+            <button class="tool-menu-item" type="button" data-tool="fontwall">
+              <span class="tm-ico">Aa</span>
+              <div>
+                <div class="tm-title" data-i18n="tool_fontwall_title">字体对比试字墙</div>
+                <div class="tm-desc" data-i18n="tool_fontwall_desc">8 种系统字体与风格跨体对照</div>
+              </div>
+            </button>
+            <button class="tool-menu-item" type="button" data-tool="atlas">
+              <span class="tm-ico">⊞</span>
+              <div>
+                <div class="tm-title" data-i18n="atlas_title">342 分区全景图谱</div>
+                <div class="tm-desc" data-i18n="atlas_menu_desc">按语系卡片总览并秒搜全部分区</div>
+              </div>
+            </button>
+            <button class="tool-menu-item" type="button" data-tool="shortcuts">
+              <span class="tm-ico">⌘</span>
+              <div>
+                <div class="tm-title" data-i18n="tool_shortcuts_title">快捷键一览</div>
+                <div class="tm-desc" data-i18n="tool_shortcuts_desc">键盘导航与单键操控速查 (?)</div>
+              </div>
+            </button>
+            <div class="tool-menu-divider"></div>
+            <div class="tool-menu-bg-row">
+              <span class="tm-bg-label" data-i18n="bg_mode_label">星图背景</span>
+              <div class="tm-bg-pills" role="group">
+                <button class="bg-mode-pill" type="button" data-bg-mode="vivid" data-i18n="bg_mode_vivid">灵动</button>
+                <button class="bg-mode-pill" type="button" data-bg-mode="calm" data-i18n="bg_mode_calm">静谧</button>
+                <button class="bg-mode-pill" type="button" data-bg-mode="off" data-i18n="bg_mode_off">极简</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <button id="landing-lang-btn" class="icon-pill-btn lang-toggle-btn" type="button" data-i18n-title="lang_btn_title" title="Switch to English">
+          <span class="lang-badge" data-i18n="lang_btn_label">EN</span>
+        </button>
+        <div class="theme-menu-wrap" id="landing-theme-wrap">
+          <button id="landing-theme-btn" class="icon-pill-btn" type="button" aria-expanded="false" data-i18n-title="theme_switch_title" title="切换主题 (T)">
+            <span class="theme-dot"></span>
+            <span class="theme-label" data-i18n="theme_name_light">宣纸朱砂</span>
+          </button>
+          <div class="theme-popover hidden" id="landing-theme-popover" role="menu">
+            <button class="theme-swatch-item" type="button" data-theme-choice="light">
+              <span class="swatch-preview swatch-light"></span>
+              <span class="swatch-name" data-i18n="theme_name_light">宣纸朱砂</span>
+            </button>
+            <button class="theme-swatch-item" type="button" data-theme-choice="dark">
+              <span class="swatch-preview swatch-dark"></span>
+              <span class="swatch-name" data-i18n="theme_name_dark">曜石铅字</span>
+            </button>
+            <button class="theme-swatch-item" type="button" data-theme-choice="blueprint">
+              <span class="swatch-preview swatch-blueprint"></span>
+              <span class="swatch-name" data-i18n="theme_name_blueprint">青花蓝晒</span>
+            </button>
+            <button class="theme-swatch-item" type="button" data-theme-choice="sepia">
+              <span class="swatch-preview swatch-sepia"></span>
+              <span class="swatch-name" data-i18n="theme_name_sepia">松烟古墨</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="landing-hero">
+      <div class="hero-editorial">
+        <div class="hero-issue-line">
+          <span class="issue-badge">CODECHARTS ARCHIVE</span>
+          <span class="issue-rule"></span>
+          <span class="issue-meta">PLANE 00 — 10 · 2025 EDITION</span>
+        </div>
+
+        <h1 class="hero-title">
+          <span class="title-serif" data-i18n="hero_title">活字标本志</span>
+          <span class="title-sub" data-i18n="hero_sub">让 158,975 个 Unicode 17.0 字符，触手可及。</span>
+        </h1>
+
+        <p class="hero-desc" data-i18n="hero_desc">
+          完整解构 3,156 页官方《CodeCharts》原典。以舒展的活字网格与 16 列官方码表浏览、中英双语即时检索、关联符号跳转、并在右侧检视台自由预览、收藏或按需复制。
+        </p>
+
+        <form id="hero-search-form" class="hero-search-bar" autocomplete="off">
+          <span class="hero-search-prefix" aria-hidden="true">⌕</span>
+          <input
+            id="hero-search-input"
+            type="text"
+            data-i18n-ph="hero_search_ph"
+            placeholder="输入名称 / 中文词 / U+2192，或直接粘贴任意文本拆解…"
+            aria-label="Search"
+          />
+          <button type="submit" class="hero-search-go" data-i18n="hero_search_go">检索</button>
+        </form>
+
+        <div id="hero-quick-tags" class="hero-quick-tags" aria-label="Quick Searches"></div>
+
+        <div class="hero-cta-row">
+          <button id="enter-workspace-btn" class="primary-vermilion-btn" type="button">
+            <span data-i18n="enter_workspace">进入字符总库</span>
+            <span class="btn-arrow" aria-hidden="true">→</span>
+          </button>
+          <button id="hero-random-btn" class="secondary-outline-btn" type="button">
+            <span data-i18n="random_block">随机漫游区块</span>
+          </button>
+          <button id="hero-whatsnew-btn" class="secondary-outline-btn accent-outline" type="button">
+            <span data-i18n="whatsnew_btn">✦ 17.0 新字导览</span>
+          </button>
+        </div>
+
+        <dl class="hero-metrics">
+          <div class="metric-cell">
+            <dt data-i18n="metric_blocks">有效字符区块</dt>
+            <dd><span class="count-num" data-target="342">342</span><small>BLOCKS</small></dd>
+          </div>
+          <div class="metric-cell">
+            <dt data-i18n="metric_chars">收录标准字形</dt>
+            <dd><span class="count-num" data-target="158975">158,975</span><small>+ 131,068 PUA</small></dd>
+          </div>
+          <div class="metric-cell">
+            <dt data-i18n="metric_pages">官方原典页码</dt>
+            <dd><span class="count-num" data-target="3156">3,156</span><small>PDF PAGES</small></dd>
+          </div>
+        </dl>
+      </div>
+
+      <!-- 右侧：实时活字标本展台 -->
+      <aside class="hero-specimen-stage" aria-label="Specimen Stage">
+        <div id="specimen-card" class="specimen-platen" data-i18n-title="spec_click_tip" title="悬停暂停轮播 · 使用右下角按钮复制或跳转">
+          <div class="platen-chrome">
+            <span id="spec-codepoint" class="mono-tag">U+2766</span>
+            <div class="platen-chrome-right">
+              <span id="spec-counter" class="mono-chip">01 / 12</span>
+              <span id="spec-block-tag" class="platen-block">BLOCK 2700</span>
+            </div>
+          </div>
+          <div class="platen-progress" aria-hidden="true">
+            <div id="spec-progress-fill" class="platen-progress-fill"></div>
+          </div>
+
+          <div class="platen-canvas-box">
+            <div class="typo-guide guide-ascender"><span>ASCENDER</span></div>
+            <div class="typo-guide guide-xheight"><span>X-HEIGHT</span></div>
+            <div class="typo-guide guide-baseline"><span>BASELINE</span></div>
+            <div class="typo-guide guide-descender"><span>DESCENDER</span></div>
+            <div id="spec-glyph-slot" class="spec-glyph-slot">
+              <div id="spec-glyph" class="spec-glyph">❦</div>
+            </div>
+          </div>
+
+          <div class="spec-font-bar">
+            <div class="spec-font-pills">
+              <button class="spec-font-btn active" type="button" data-spec-font="default" data-i18n="spec_font_default">默认</button>
+              <button class="spec-font-btn" type="button" data-spec-font="serif" data-i18n="spec_font_serif">衬线</button>
+              <button class="spec-font-btn" type="button" data-spec-font="mono" data-i18n="spec_font_mono">等宽</button>
+            </div>
+            <button id="spec-fontwall-btn" class="spec-font-btn" type="button" data-i18n-title="spec_fontwall_tip" data-i18n="spec_fontwall_btn" title="在试字墙对比 8 种字体">Aa 试字墙</button>
+          </div>
+
+          <div class="platen-footer">
+            <div class="spec-meta">
+              <div id="spec-name" class="spec-name">FLORAL HEART</div>
+              <div id="spec-zh" class="spec-zh">花体心形装饰符 · 单击即可复制</div>
+            </div>
+            <div class="spec-controls">
+              <button id="spec-prev-btn" class="micro-btn" type="button" data-i18n-title="spec_prev" title="上一个标本">‹</button>
+              <button id="spec-next-btn" class="micro-btn" type="button" data-i18n-title="spec_next" title="下一个标本">›</button>
+              <button id="spec-copy-btn" class="micro-btn" type="button" data-i18n-title="spec_copy" title="复制当前标本字符">⧉</button>
+              <button id="spec-jump-btn" class="micro-btn accent" type="button" data-i18n-title="spec_jump" title="前往所在区块">↗</button>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <!-- 底部：策展专题直达条带 -->
+    <nav class="curated-strips" aria-label="Curated Chapters">
+      <div class="strips-header">
+        <span class="strips-label" data-i18n="strips_label">CURATED CHAPTERS · 策展专题直达</span>
+        <div class="strips-header-right">
+          <span class="strips-tip" data-i18n="strips_tip">悬停预览典型字形 · 点击直接进入</span>
+          <button id="landing-atlas-btn" class="strips-atlas-btn" type="button" data-i18n="strips_view_all">浏览全部 342 分区 ⊞</button>
+        </div>
+      </div>
+      <div id="curated-strips-grid" class="strips-grid"></div>
+    </nav>
+  </section>
+
+  <!-- ==================== 2. 主工作台 WORKSPACE VIEW ==================== -->
+  <section id="workspace-view" class="workspace-view" aria-label="Workspace">
+    <!-- 顶部编辑式导航栏 -->
+    <header class="ws-topbar">
+      <div class="ws-brand-group">
+        <button id="sidebar-toggle-btn" class="icon-btn" type="button" data-i18n-title="sidebar_toggle_title" title="折叠/展开区块目录">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2.5 4h11M2.5 8h11M2.5 12h11" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg>
+        </button>
+        <button id="back-landing-btn" class="ws-logo-btn" type="button" data-i18n-title="ws_back_title" title="返回起始页">
+          <span class="seal-stamp sm">字</span>
+          <span class="ws-logo-title" data-i18n="ws_logo">活字标本志</span>
+          <span class="ws-logo-ver">17.0</span>
+        </button>
+      </div>
+
+      <div class="ws-search-wrap">
+        <span class="search-ico" aria-hidden="true">⌕</span>
+        <input
+          id="global-search-input"
+          type="text"
+          autocomplete="off"
+          data-i18n-ph="ws_search_ph"
+          placeholder="搜索英文名 / 中文关键词（如 箭头、数学、笑脸）/ U+2192 / 2190..21FF / 或粘贴文本拆解…"
+          aria-label="Global Search"
+        />
+        <button id="search-clear-btn" class="search-clear-btn hidden" type="button">✕</button>
+        <kbd class="search-kbd" title="/">/</kbd>
+      </div>
+
+      <div class="ws-toolbar-actions">
+        <div class="segmented-control" role="group" aria-label="View Mode">
+          <button id="mode-grid-btn" class="seg-btn active" type="button" data-mode="grid" data-i18n="mode_grid">活字网格</button>
+          <button id="mode-chart-btn" class="seg-btn" type="button" data-mode="chart" data-i18n="mode_chart">16列码表</button>
+        </div>
+
+        <label class="zoom-control">
+          <span class="zoom-label" data-i18n="zoom_label">字号</span>
+          <input id="glyph-size-slider" type="range" min="72" max="124" step="4" value="92" />
+        </label>
+
+        <!-- 清爽工具箱下拉菜单 -->
+        <div class="tools-menu-wrap" id="tools-menu-wrap">
+          <button id="tools-menu-btn" class="outline-chip-btn sm" type="button" aria-expanded="false">
+            <span data-i18n="tools_menu">工具箱 ▾</span>
+          </button>
+          <div id="tools-dropdown" class="tools-dropdown hidden" role="menu">
+            <button class="tool-menu-item" type="button" data-tool="xray">
+              <span class="tm-ico">⌖</span>
+              <div>
+                <div class="tm-title" data-i18n="tool_xray_title">文本透视器</div>
+                <div class="tm-desc" data-i18n="tool_xray_desc">检测并清理隐形字符与同形混淆字</div>
+              </div>
+            </button>
+            <button class="tool-menu-item" type="button" data-tool="fancy">
+              <span class="tm-ico">𝔉</span>
+              <div>
+                <div class="tm-title" data-i18n="tool_fancy_title">花体字生成器</div>
+                <div class="tm-desc" data-i18n="tool_fancy_desc">11 种 Unicode 艺术字体实时转换</div>
+              </div>
+            </button>
+            <button class="tool-menu-item" type="button" data-tool="fontwall">
+              <span class="tm-ico">Aa</span>
+              <div>
+                <div class="tm-title" data-i18n="tool_fontwall_title">字体对比试字墙</div>
+                <div class="tm-desc" data-i18n="tool_fontwall_desc">8 种系统字体与风格跨体对照</div>
+              </div>
+            </button>
+            <button class="tool-menu-item" type="button" data-tool="whatsnew">
+              <span class="tm-ico">✦</span>
+              <div>
+                <div class="tm-title" data-i18n="tool_whatsnew_title">Unicode 17.0 新字导览</div>
+                <div class="tm-desc" data-i18n="tool_whatsnew_desc">新脚本、扩展 J 汉字与 17.0 新 Emoji</div>
+              </div>
+            </button>
+            <button class="tool-menu-item" type="button" data-tool="shortcuts">
+              <span class="tm-ico">⌘</span>
+              <div>
+                <div class="tm-title" data-i18n="tool_shortcuts_title">快捷键一览</div>
+                <div class="tm-desc" data-i18n="tool_shortcuts_desc">键盘导航与单键操控速查 (?)</div>
+              </div>
+            </button>
+            <div class="tool-menu-divider"></div>
+            <div class="tool-menu-bg-row">
+              <span class="tm-bg-label" data-i18n="bg_mode_label">星图背景</span>
+              <div class="tm-bg-pills" role="group">
+                <button class="bg-mode-pill" type="button" data-bg-mode="vivid" data-i18n="bg_mode_vivid">灵动</button>
+                <button class="bg-mode-pill" type="button" data-bg-mode="calm" data-i18n="bg_mode_calm">静谧</button>
+                <button class="bg-mode-pill" type="button" data-bg-mode="off" data-i18n="bg_mode_off">极简</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button id="loupe-toggle-btn" class="outline-chip-btn sm" type="button" data-i18n-title="loupe_toggle_title" title="放大镜模式 (M)">
+          <span data-i18n="loupe_toggle">⌖ 放大镜</span>
+        </button>
+
+        <button id="inspector-toggle-btn" class="outline-chip-btn sm active-chip" type="button" data-i18n-title="inspector_toggle_title" title="显示 / 隐藏右侧字符检视台">
+          <span data-i18n="inspector_toggle">检视台</span>
+        </button>
+
+        <button id="ws-lang-btn" class="outline-chip-btn sm lang-toggle-btn" type="button" data-i18n-title="lang_btn_title" title="Switch to English">
+          <span data-i18n="lang_btn_label">EN</span>
+        </button>
+
+        <div class="theme-menu-wrap" id="ws-theme-wrap">
+          <button id="ws-theme-btn" class="icon-btn" type="button" aria-expanded="false" data-i18n-title="theme_switch_title" title="切换主题 (T)">
+            <span class="theme-dot"></span>
+          </button>
+          <div class="theme-popover theme-popover-right hidden" id="ws-theme-popover" role="menu">
+            <button class="theme-swatch-item" type="button" data-theme-choice="light">
+              <span class="swatch-preview swatch-light"></span>
+              <span class="swatch-name" data-i18n="theme_name_light">宣纸朱砂</span>
+            </button>
+            <button class="theme-swatch-item" type="button" data-theme-choice="dark">
+              <span class="swatch-preview swatch-dark"></span>
+              <span class="swatch-name" data-i18n="theme_name_dark">曜石铅字</span>
+            </button>
+            <button class="theme-swatch-item" type="button" data-theme-choice="blueprint">
+              <span class="swatch-preview swatch-blueprint"></span>
+              <span class="swatch-name" data-i18n="theme_name_blueprint">青花蓝晒</span>
+            </button>
+            <button class="theme-swatch-item" type="button" data-theme-choice="sepia">
+              <span class="swatch-preview swatch-sepia"></span>
+              <span class="swatch-name" data-i18n="theme_name_sepia">松烟古墨</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- 移动端抽屉遮罩 -->
+    <div id="mobile-drawer-backdrop" class="mobile-drawer-backdrop" aria-hidden="true"></div>
+
+    <!-- 三栏工作区 -->
+    <div class="ws-body" id="ws-body">
+      <!-- 左侧区块导航栏 -->
+      <aside id="left-sidebar" class="ws-sidebar" aria-label="Unicode Blocks">
+        <button id="sidebar-whatsnew-banner" class="sidebar-whatsnew-btn" type="button">
+          <span data-i18n="whatsnew_btn">✦ 17.0 新字导览</span>
+          <span class="mono-chip">NEW</span>
+        </button>
+
+        <div class="sidebar-quick-links">
+          <button class="quick-nav-btn" data-special="favorites" type="button">
+            <span data-i18n="fav_nav">★ 我的收藏</span>
+            <span id="fav-count-badge" class="count-pill">0</span>
+          </button>
+          <button class="quick-nav-btn" data-special="recent" type="button">
+            <span data-i18n="recent_nav">◷ 最近复制</span>
+            <span id="recent-count-badge" class="count-pill">0</span>
+          </button>
+        </div>
+
+        <div id="recent-blocks-bar" class="recent-blocks-bar hidden"></div>
+
+        <div class="sidebar-tabs">
+          <button id="tab-by-cat" class="side-tab active" type="button" data-i18n="tab_cat">按功能分类</button>
+          <button id="tab-by-plane" class="side-tab" type="button" data-i18n="tab_plane">按平面 0–16</button>
+        </div>
+
+        <button id="open-atlas-btn" class="sidebar-atlas-btn" type="button">
+          <span data-i18n="sidebar_atlas_btn">⊞ 342 分区全景图谱</span>
+          <kbd class="mono-chip">G</kbd>
+        </button>
+
+        <div class="sidebar-filter-box">
+          <div class="sidebar-filter-row">
+            <input id="block-filter-input" type="text" data-i18n-ph="filter_blocks_ph" placeholder="筛选 342 个区块（中/英/码位）…" autocomplete="off" />
+            <button id="sidebar-locate-btn" class="sidebar-mini-btn" type="button" data-i18n-title="sidebar_locate_title" title="定位当前区块">⌖</button>
+            <button id="sidebar-collapse-all-btn" class="sidebar-mini-btn" type="button" data-i18n-title="sidebar_collapse_title" title="全部折叠 / 展开">⊟</button>
+          </div>
+        </div>
+
+        <div id="block-tree-container" class="block-tree-container"></div>
+      </aside>
+
+      <!-- 中间主展示区 -->
+      <main id="main-stage" class="ws-stage" aria-label="Character Stage">
+        <div id="stage-header" class="stage-header">
+          <div class="stage-title-row">
+            <div>
+              <div class="stage-eyebrow" id="stage-eyebrow">PLANE 00 · 0000..007F</div>
+              <h2 class="stage-title" id="stage-title" data-i18n="loading">加载中…</h2>
+              <div class="stage-subtitle" id="stage-subtitle"></div>
+            </div>
+            <div class="stage-header-actions">
+              <div class="stage-inline-filter-wrap" id="stage-inline-filter-wrap">
+                <span class="sif-ico" aria-hidden="true">⌕</span>
+                <input id="stage-inline-filter" class="stage-inline-filter" type="text" autocomplete="off" data-i18n-ph="stage_filter_ph" placeholder="区内快筛 (名称/码位)…" />
+                <button id="stage-filter-clear" class="sif-clear hidden" type="button" aria-label="Clear">✕</button>
+              </div>
+              <button id="view-block-pdf-btn" class="outline-chip-btn" type="button">
+                <span id="view-block-pdf-label" data-i18n="btn_local_pdf">原书 PDF 页</span>
+                <span id="stage-pdf-range" class="mono-chip">p.2–7</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="subhead-pills" class="subhead-pills hidden"></div>
+          <div id="search-banner" class="search-banner hidden"></div>
+          <div id="fav-toolbar" class="fav-toolbar hidden"></div>
+          <div id="stage-ink-bar" class="stage-ink-bar" aria-hidden="true"></div>
+        </div>
+
+        <!-- 16 列码表列标尺 -->
+        <div id="chart-col-ruler" class="chart-col-ruler hidden" aria-hidden="true">
+          <span class="ruler-corner">ROW\COL</span>
+          <span>0</span><span>1</span><span>2</span><span>3</span>
+          <span>4</span><span>5</span><span>6</span><span>7</span>
+          <span>8</span><span>9</span><span>A</span><span>B</span>
+          <span>C</span><span>D</span><span>E</span><span>F</span>
+        </div>
+
+        <!-- 虚拟滚动容器 -->
+        <div id="virtual-scroll-viewport" class="virtual-viewport" tabindex="0">
+          <div class="grid-spotlight-layer" aria-hidden="true"></div>
+          <div id="virtual-spacer" class="virtual-spacer">
+            <div id="virtual-content" class="virtual-content"></div>
+          </div>
+          <div id="empty-state" class="empty-state hidden">
+            <div class="empty-glyph">∅</div>
+            <div class="empty-msg" data-i18n="empty_msg">未找到匹配的字符或区块</div>
+            <div class="empty-sub" data-i18n="empty_sub">试试英文官方名（如 ARROW）、中文词（如 箭头）、码位（如 U+2192），或直接粘贴一段文字。</div>
+          </div>
+        </div>
+
+        <!-- 悬浮可展开拼接暂存胶囊坞 -->
+        <div id="composer-dock" class="composer-dock collapsed" aria-label="Composer Dock">
+          <button id="composer-pill-btn" class="composer-pill-btn" type="button">
+            <span class="pill-dot"></span>
+            <span data-i18n="composer_pill">拼接暂存栏</span>
+            <span class="pill-sep">·</span>
+            <span id="composer-pill-hint" class="pill-hint" data-i18n="composer_pill_hint">Shift+单击加入</span>
+          </button>
+
+          <div class="composer-panel">
+            <span class="composer-label" data-i18n="composer_label">拼接暂存栏</span>
+            <div class="composer-input-wrap">
+              <input id="composer-input" type="text" data-i18n-ph="composer_ph" placeholder="在此组合多个字符、Emoji 或公式符号…" aria-label="Composer Input" />
+              <span id="composer-len" class="composer-len">0</span>
+            </div>
+            <div class="composer-actions">
+              <button id="composer-inspect-btn" class="outline-chip-btn sm" type="button" data-i18n="composer_inspect">逐字拆解</button>
+              <button id="composer-back-btn" class="outline-chip-btn sm" type="button" data-i18n="composer_back">退格</button>
+              <button id="composer-clear-btn" class="outline-chip-btn sm" type="button" data-i18n="composer_clear">清空</button>
+              <button id="composer-copy-btn" class="primary-vermilion-btn sm" type="button" data-i18n="composer_copy">复制全部</button>
+              <button id="composer-collapse-btn" class="icon-btn sm" type="button" data-i18n-title="composer_collapse" title="收起">▾</button>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <!-- 右侧字符检视台 -->
+      <aside id="inspector-panel" class="ws-inspector" aria-label="Inspector">
+        <div class="inspector-mobile-bar">
+          <span class="mobile-sheet-grip"></span>
+          <button id="inspector-mobile-close" class="icon-btn sm" type="button" aria-label="Close">✕</button>
+        </div>
+        <div id="inspector-content" class="inspector-scroll">
+          <div class="inspector-placeholder">
+            <div class="ph-glyph">※</div>
+            <p data-i18n="inspector_placeholder">单击左侧任意字符，在此查看排印基准、关联符号与多格式代码（双击格块或点复制按钮即可复制）。</p>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ==================== 3. 原书 PDF 高清核对浮层 ==================== -->
+  <div id="pdf-modal" class="pdf-modal hidden" role="dialog" aria-modal="true" aria-label="PDF Viewer">
+    <div class="pdf-modal-backdrop" id="pdf-modal-backdrop"></div>
+    <div class="pdf-modal-dialog">
+      <div class="pdf-modal-header">
+        <div class="pdf-modal-title-wrap">
+          <span class="seal-stamp sm">书</span>
+          <div>
+            <div class="pdf-modal-title" id="pdf-modal-title" data-i18n="pdf_modal_title">CodeCharts.pdf 原书页</div>
+            <div class="pdf-modal-sub" id="pdf-modal-sub" data-i18n="pdf_modal_sub">Unicode Standard 17.0 官方矢量渲染</div>
+          </div>
+        </div>
+        <div class="pdf-modal-controls">
+          <button id="pdf-prev-page" class="outline-chip-btn sm" type="button" data-i18n="pdf_prev">‹ 上一页</button>
+          <span id="pdf-page-indicator" class="mono-chip">p.1 / 3156</span>
+          <button id="pdf-next-page" class="outline-chip-btn sm" type="button" data-i18n="pdf_next">下一页 ›</button>
+          <div class="segmented-control sm" id="pdf-dpi-group">
+            <button class="seg-btn" data-dpi="110" type="button">1x</button>
+            <button class="seg-btn active" data-dpi="150" type="button">1.5x</button>
+            <button class="seg-btn" data-dpi="200" type="button">2x</button>
+          </div>
+          <button id="pdf-close-btn" class="icon-btn" type="button" aria-label="Close">✕</button>
+        </div>
+      </div>
+      <div class="pdf-modal-body" id="pdf-modal-body">
+        <div id="pdf-loading" class="pdf-loading" data-i18n="pdf_loading">正在从 CodeCharts.pdf 实时渲染高清页…</div>
+        <img id="pdf-page-img" class="pdf-page-img hidden" alt="CodeCharts PDF Page" />
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 4. 统一工具箱弹窗 ==================== -->
+  <div id="tool-modal" class="pdf-modal hidden" role="dialog" aria-modal="true" aria-label="Tool Modal">
+    <div class="pdf-modal-backdrop" id="tool-modal-backdrop"></div>
+    <div class="tool-modal-dialog">
+      <div class="pdf-modal-header">
+        <div class="pdf-modal-title-wrap">
+          <span class="seal-stamp sm" id="tool-modal-stamp">工</span>
+          <div>
+            <div class="pdf-modal-title" id="tool-modal-title">工具</div>
+            <div class="pdf-modal-sub" id="tool-modal-sub"></div>
+          </div>
+        </div>
+        <button id="tool-modal-close" class="icon-btn" type="button" aria-label="Close">✕</button>
+      </div>
+      <div class="tool-modal-body" id="tool-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- 全局墨环涟漪、点击浮标 & Toast -->
+  <div id="ripple-layer" class="ripple-layer" aria-hidden="true"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="./assets/i18n.js"></script>
+  <script src="./assets/landing.js"></script>
+  <script src="./assets/fonts.js"></script>
+  <script src="./assets/app.js"></script>
+  <script src="./assets/tools.js"></script>
+</body>
+</html>

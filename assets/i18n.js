@@ -1,0 +1,703 @@
+/* ==========================================================================
+   活字标本志 · Glyph Atlas — Bilingual i18n Engine (ZH / EN)
+   ========================================================================== */
+
+(function () {
+  const STORAGE_KEY = "unicode17_lang";
+
+  const DICT = {
+    zh: {
+      page_title: "活字标本志 · Unicode 17.0 交互式字符典藏",
+      brand_kicker: "THE UNICODE STANDARD · EDITION 17.0",
+      brand_sub: "活字标本志 · 交互式字符典藏",
+      canvas_hint: "移动鼠标唤醒字阵 · 点击触发墨迹波纹",
+      theme_to_dark: "铅字暗色",
+      theme_to_light: "纸本浅色",
+      lang_btn_label: "EN",
+      lang_btn_title: "Switch to English",
+      hero_title: "活字标本志",
+      hero_sub: "让 158,975 个 Unicode 17.0 字符，触手可及。",
+      hero_desc: "完整解构 3,156 页官方《CodeCharts》原典。以舒展的活字网格与 16 列官方码表浏览、中英双语即时检索、关联符号跳转，并在右侧检视台自由预览、收藏或按需复制。",
+      hero_search_ph: "输入名称 / 中文词 / U+2192，或直接粘贴任意文本拆解…",
+      hero_search_go: "检索",
+      enter_workspace: "进入字符总库",
+      random_block: "随机漫游区块",
+      metric_blocks: "有效字符区块",
+      metric_chars: "收录标准字形",
+      metric_pages: "官方原典页码",
+      spec_click_tip: "悬停暂停轮播 · 使用右下角按钮复制或跳转",
+      spec_prev: "上一个标本",
+      spec_next: "下一个标本",
+      spec_copy: "复制当前标本字符",
+      spec_jump: "前往所在区块",
+      strips_label: "CURATED CHAPTERS · 策展专题直达",
+      strips_tip: "悬停预览典型字形 · 点击直接进入",
+
+      ws_logo: "活字标本志",
+      ws_back_title: "返回起始页",
+      ws_search_ph: "搜索英文名 / 中文关键词（如 箭头、数学、笑脸）/ U+2192 / 2190..21FF / 或粘贴文本拆解…",
+      mode_grid: "活字网格",
+      mode_chart: "16列码表",
+      zoom_label: "字号",
+      inspector_toggle: "检视台",
+      inspector_toggle_title: "显示 / 隐藏右侧字符检视台",
+      sidebar_toggle_title: "折叠 / 展开左侧区块目录",
+
+      fav_nav: "★ 我的收藏",
+      recent_nav: "◷ 最近复制",
+      tab_cat: "按功能分类",
+      tab_plane: "按平面 0–16",
+      filter_blocks_ph: "筛选 342 个区块（中/英/码位）…",
+
+      loading: "加载中…",
+      empty_msg: "未找到匹配的字符或区块",
+      empty_sub: "试试英文官方名（如 ARROW）、中文词（如 箭头）、码位（如 U+2192），或直接粘贴一段文字。",
+      inspector_placeholder: "单击左侧任意字符，在此查看排印基准、关联符号与多格式代码（双击格块或点复制按钮即可复制）。",
+
+      composer_pill: "拼接暂存栏",
+      composer_pill_hint: "Shift+单击加入",
+      composer_label: "拼接暂存栏",
+      composer_ph: "在此组合多个字符、Emoji 或公式符号…",
+      composer_inspect: "逐字拆解",
+      composer_back: "退格",
+      composer_clear: "清空",
+      composer_copy: "复制全部",
+      composer_collapse: "收起",
+      composer_chars: "{n} 字符",
+
+      pdf_modal_title: "CodeCharts.pdf 原书页",
+      pdf_modal_sub: "Unicode Standard 17.0 官方矢量渲染",
+      pdf_prev: "‹ 上一页",
+      pdf_next: "下一页 ›",
+      pdf_loading: "正在从 CodeCharts.pdf 实时渲染高清页…",
+      pdf_error: "无法加载原书页面，请确认 server.py 正在运行。",
+
+      // Dynamic strings
+      stage_subtitle: "收录 {count} 个字符 · 原书 CodeCharts.pdf 第 {pRange} 页",
+      btn_local_pdf: "原书 PDF 页",
+      btn_local_pdf_title: "查看本地 CodeCharts.pdf 高清渲染页",
+      btn_web_pdf: "Unicode 官方 PDF ↗",
+      btn_web_pdf_title: "在新标签页打开官方码表 {url}",
+      cell_title_tip: "U+{hex} {name}（单击选中检视 · 双击复制 · Shift+单击加入暂存栏）",
+      cell_add_title: "加入暂存拼接栏",
+      cell_missing: "缺字",
+
+      fav_eyebrow: "PERSONAL COLLECTION",
+      fav_title: "★ 我的收藏字符",
+      fav_sub: "共收藏 {n} 个字符 · 保存在本地浏览器",
+      rec_eyebrow: "CLIPBOARD HISTORY",
+      rec_title: "◷ 最近复制记录",
+      rec_sub: "保留最近 {n} 次复制字符",
+
+      search_eyebrow: "OMNI SEARCH RESULTS",
+      search_located: "已精准定位到码位 <code>U+{hex}</code> 所在区块：<strong>{block}</strong>",
+      search_range_title: "码位区间 U+{lo}..U+{hi}",
+      search_range_sub: "共匹配 {n} 个已分配码位",
+      search_decomp_title: "文本逐字拆解（共 {n} 字）",
+      search_decomp_sub: "已解析输入文本中的每个 Unicode 码位，点击任意单元查看详情，双击即可复制",
+      search_query_title: "检索 “{q}”",
+      search_query_sub: "找到 {n}{plus} 个命名字符",
+      search_matching_blocks: "匹配区块：",
+
+      insp_guide_hide: "隐藏参考线",
+      insp_guide_show: "显示参考线",
+      insp_font_default: "系统默认",
+      insp_font_serif: "衬线体",
+      insp_font_mono: "等宽体",
+      insp_font_pdf: "原书预览",
+      insp_subhead: "子分组：{sub}",
+      insp_copy_char: "复制字符",
+      insp_fav_on: "★ 已收藏",
+      insp_fav_off: "☆ 收藏",
+      insp_add_comp: "+ 加入暂存栏",
+      insp_open_local_pdf: "核对 CodeCharts.pdf 原书字形",
+      insp_page_num: "第 {p} 页",
+      insp_open_web_pdf: "查看 Unicode 官方 PDF ↗",
+      insp_static_notice: "当前为公网纯静态模式",
+      insp_static_btn: "点击打开官方码表 U{id}.pdf ↗",
+      insp_missing_hint: "当前设备/网络字体缺此字形，可点下方查看官方 PDF",
+      insp_tab_copy: "复制与编码",
+      insp_tab_meta: "注释与关联",
+      insp_meta_empty: "该字符暂无额外的别名、注释或关联参考。",
+
+      fmt_char: "字符本体",
+      fmt_char_ctrl: "(控制符)",
+      fmt_cp: "Unicode 码位",
+      fmt_dec: "十进制 Decimal",
+      fmt_html: "HTML 实体",
+      fmt_css: "CSS 转义",
+      fmt_js: "JS / Python",
+      fmt_utf8: "UTF-8 字节",
+      sec_aliases: "别名 Aliases (=)",
+      sec_notes: "注释说明 Notes (•)",
+      sec_decomp: "字符分解 Decomposition",
+      sec_unihan: "部首笔画与字源 Unihan",
+      sec_rs: "部首.笔画 {rs}",
+      sec_xrefs: "关联字符 Cross-References (→)",
+
+      toast_copied: "已复制 {text}",
+      toast_copied_cp: "已复制 {ch} · U+{hex}",
+      toast_copied_only_cp: "已复制码位 U+{hex}",
+      toast_copied_fmt: "已复制 {label}: {val}",
+      toast_copied_comp: "已复制暂存串 ({n} 字)",
+      toast_added_comp: "已加入暂存栏",
+      toast_fav_added: "已收藏 U+{hex}",
+      toast_fav_removed: "已取消收藏 U+{hex}",
+      toast_canvas_copied: "画布拾取已复制 {ch}",
+      badge_copied: "已复制 ✓",
+
+      font_ready: "字体已就绪：{f}",
+      font_loading: "正在按需加载字体：{f}…",
+      font_enabled: "已启用字体：{f}",
+
+      whatsnew_btn: "✦ 17.0 新字导览",
+      tools_menu: "工具箱 ▾",
+      tool_xray_title: "文本透视器",
+      tool_xray_desc: "检测并清理隐形字符与同形混淆字",
+      tool_fancy_title: "花体字生成器",
+      tool_fancy_desc: "11 种 Unicode 艺术字体实时转换",
+      tool_whatsnew_title: "Unicode 17.0 新字导览",
+      tool_whatsnew_desc: "新脚本、扩展 J 汉字与 17.0 新 Emoji",
+      insp_share_link: "复制分享链接",
+      insp_export_icon: "导出图标",
+      toast_link_copied: "已复制直达链接（含当前字符定位）",
+
+      xray_input_label: "粘贴或输入待检查的文本：",
+      xray_ph: "例如粘贴带零宽空格、不间断空格或混入西里尔字母 а/е/о 的文本…",
+      xray_sample: "填入示例文本",
+      xray_clean_btn: "一键清理隐形字符",
+      xray_copy_clean: "复制清理后文本",
+      xray_stats: "共 {total} 个字符 · 隐形/控制符 {inv} 个 · 混用同形字 {conf} 个",
+      xray_empty: "输入文本后，下方会逐字透视每个码位；点击任意字符块可跳到总库查看详情。",
+      xray_cleaned_toast: "已清理 {n} 个隐形/控制字符",
+      xray_tag_confusable: "混淆:{script}",
+
+      export_sub: "导出为透明背景高清 PNG 或矢量 SVG",
+      export_color: "墨色",
+      export_bg: "底色",
+      export_bg_trans: "透明",
+      export_bg_paper: "纸白",
+      export_bg_dark: "墨黑",
+      export_size: "尺寸",
+      export_scale: "字形缩放",
+      export_dl_png: "下载高清 PNG",
+      export_dl_svg: "下载矢量 SVG",
+      export_downloaded: "已导出 {file}",
+
+      fancy_label: "输入英文或数字（实时转换为 11 种 Unicode 装饰字体）：",
+      fancy_ph: "Type something like Unicode 17.0...",
+      fancy_tip: "点击任意一行即可复制",
+
+      wn_lead: "Unicode 17.0（2025 发布）新增了 4 个全新文字脚本、CJK 扩展 J 汉字及多个全新象形符号与 Emoji：",
+      wn_sec_scripts: "全新收录文字脚本（4 个）",
+      wn_sec_ext: "新增汉字与符号补充区",
+      wn_sec_emoji: "17.0 热门新增 Emoji 与象形（单击即复制）",
+      wn_open_block: "浏览区块 →",
+
+      cat_featured: "精选常用",
+      cat_punctuation_symbols: "标点、符号与货币",
+      cat_emoji_pictographs: "Emoji 与象形图标",
+      cat_math_arrows: "数学、箭头与技术",
+      cat_latin_european: "拉丁、希腊与欧洲",
+      cat_cjk_east_asia: "汉字、假名与东亚",
+      cat_cjk_extensions: "CJK 生僻字扩展 A–J",
+      cat_middle_east_south_asia: "中东、南亚与东南亚",
+      cat_ancient_historic: "古文字与历史脚本",
+      cat_control_special: "控制、组合与特殊区",
+
+      plane_0: "Plane 00 · 基本多文种平面 (BMP)",
+      plane_1: "Plane 01 · 多文种补充平面 (SMP)",
+      plane_2: "Plane 02 · 表意文字补充平面 (SIP)",
+      plane_3: "Plane 03 · 表意文字第三平面 (TIP)",
+      plane_14: "Plane 0E · 特殊用途补充平面 (SSP)",
+      plane_15: "Plane 0F · 补充私用区-A",
+      plane_16: "Plane 10 · 补充私用区-B",
+
+      theme_switch_title: "切换主题配色 (T)",
+      theme_name_light: "宣纸朱砂",
+      theme_name_dark: "曜石铅字",
+      theme_name_blueprint: "青花蓝晒",
+      theme_name_sepia: "松烟古墨",
+      toast_theme_changed: "已切换至「{theme}」主题",
+
+      loupe_toggle: "⌖ 放大镜",
+      loupe_toggle_title: "开关活字放大镜模式 (M)",
+      loupe_on: "已开启放大镜模式：悬停格块将独立隆起放大",
+      loupe_off: "已关闭放大镜模式",
+
+      bg_mode_label: "星图背景",
+      bg_mode_vivid: "灵动",
+      bg_mode_calm: "静谧",
+      bg_mode_off: "极简",
+
+      stage_filter_ph: "区内快筛 (名称/码位)…",
+      stage_filter_count: "已筛出 {count} / {total} 个字符",
+
+      tool_fontwall_title: "字体对比试字墙",
+      tool_fontwall_desc: "8 种系统字体与风格跨体对照",
+      tool_fontwall_stamp: "字体对照试字墙",
+      tool_fontwall_sub: "点击任意卡片可立即复制样本，拖动滑块预览不同字号下各字体的骨架与回退差异",
+      fw_sample_ph: "输入要测试的字符或词句（默认使用当前选中字符）…",
+      fw_size_label: "样本字号",
+      fw_system_ui: "系统默认无衬线 (System UI)",
+      fw_serif_cjk: "宋体 / 衬线典籍 (Serif)",
+      fw_mono_code: "等宽编程字型 (Monospace)",
+      fw_songti_print: "中易宋体 / 华文仿宋 (Print)",
+      fw_kai_calligraphy: "楷体 / 手写韵味 (Kaiti)",
+      fw_heiti_bold: "黑体 / 现代粗黑 (Sans Bold)",
+      fw_emoji_color: "彩色象形与 Emoji 引擎",
+      fw_legacy_fallback: "传统西文衬线 (Times / Georgia)",
+
+      tool_shortcuts_title: "快捷键一览",
+      tool_shortcuts_desc: "键盘导航与单键操控速查 (?)",
+      tool_shortcuts_stamp: "键盘操控指南",
+      tool_shortcuts_sub: "在工作区未聚焦输入框时，可直接按单键快速掌控全站",
+      sc_search: "聚焦全局搜索框",
+      sc_nav: "在字符网格中上下左右游标导航",
+      sc_copy: "复制当前选中字符",
+      sc_compose: "将当前选中字符加入拼接暂存栏",
+      sc_fav: "收藏 / 取消收藏当前字符",
+      sc_insp: "展开 / 折叠右侧字符检视台",
+      sc_loupe: "开关光标放大镜模式",
+      sc_theme: "在 4 套主题皮肤间循环切换",
+      sc_view: "展开 / 折叠左侧区块导航栏",
+      sc_help: "打开 / 关闭此快捷键指南",
+      sc_esc: "关闭弹窗或清空搜索返回区块",
+
+      insp_fontwall_btn: "多字体对照试字墙",
+      insp_tags_label: "自定义标签",
+      insp_tag_add: "+ 打标签",
+      insp_tag_prompt: "为该字符添加分类标签（如：数学、排版、UI）：",
+      fav_all_tags: "全部收藏 ({n})",
+      fav_untagged: "未分类",
+      fav_export_json: "导出备份 JSON",
+      fav_import_json: "导入恢复 JSON",
+      fav_exported: "已导出 {n} 条收藏与标签备份",
+      fav_imported: "成功恢复 {n} 个收藏字符！",
+      fav_import_err: "JSON 备份格式无效",
+
+      landing_fav_btn: "我的收藏",
+      strips_view_all: "浏览全部 342 分区 ⊞",
+      quick_try_label: "试试：",
+      spec_font_default: "默认",
+      spec_font_serif: "衬线",
+      spec_font_mono: "等宽",
+      spec_fontwall_btn: "Aa 试字墙",
+      spec_fontwall_tip: "在试字墙对比 8 种字体",
+      canvas_click_hint: "点击复制",
+
+      sidebar_atlas_btn: "⊞ 342 分区全景图谱",
+      sidebar_locate_title: "定位当前所在区块",
+      sidebar_collapse_title: "折叠 / 展开全部分组",
+      recent_blocks_label: "足迹",
+
+      sub_anc_east_silk: "东亚 · 西域 · 丝路古文字",
+      sub_anc_egypt_neareast: "埃及 · 楔形 · 近东古城文字",
+      sub_anc_med_euro: "地中海 · 欧洲古字母",
+      sub_anc_brahmic: "古婆罗米 · 印度支那古文",
+      sub_anc_num_other: "古老记数法与孤立脚本",
+      sub_me_semitic: "阿拉伯 · 希伯来 · 叙利亚",
+      sub_sa_indic: "天城文 · 南亚现代文字",
+      sub_sea_island: "泰 · 藏 · 缅 · 高棉 · 南岛",
+      sub_af_central: "埃塞俄比亚 · 蒙古 · 非洲文字",
+      sub_lat_main: "拉丁字母扩展 A–G",
+      sub_lat_greek: "希腊与科普特文字",
+      sub_lat_cyrillic: "西里尔字母全系列",
+      sub_lat_phonetic_other: "音标 · 凯尔特 · 北美及其他",
+      sub_cjk_han: "通用汉字 · 部首 · 笔画",
+      sub_cjk_jp: "日语假名与汉文训读",
+      sub_cjk_kr: "韩文音节与谚文字母",
+      sub_cjk_forms_other: "兼容形式 · 注音 · 彝/傈僳",
+
+      atlas_title: "342 分区全景图谱",
+      atlas_menu_desc: "按语系卡片总览并秒搜全部分区",
+      atlas_sub: "按大类筛选或检索中英文区名、子语系、码位区间，卡片点击直达区块",
+      atlas_search_ph: "过滤全部分区（如：西夏、数学、Arab、1FA70）…",
+      atlas_all_cats: "全部 ({n})",
+      atlas_count_info: "显示 {shown} / {total} 个区块",
+      sc_atlas: "打开 342 分区全景图谱",
+    },
+    en: {
+      page_title: "Glyph Atlas · Interactive Unicode 17.0 Specimen",
+      brand_kicker: "THE UNICODE STANDARD · EDITION 17.0",
+      brand_sub: "Glyph Atlas · Interactive Specimen",
+      canvas_hint: "Move cursor to awaken glyphs · Click for ink ripple",
+      theme_to_dark: "Obsidian Dark",
+      theme_to_light: "Paper Light",
+      lang_btn_label: "中文",
+      lang_btn_title: "切换到中文界面",
+      hero_title: "Glyph Atlas",
+      hero_sub: "158,975 Unicode 17.0 characters, effortlessly at hand.",
+      hero_desc: "A clean typographic specimen built from all 3,156 pages of CodeCharts. Browse via airy specimen grids or 16-column code charts, search by name, codepoint, or pasted text, inspect typographic guides, and copy cleanly on demand.",
+      hero_search_ph: "Search name, U+2192, hex range, or paste text to inspect…",
+      hero_search_go: "Search",
+      enter_workspace: "Explore Atlas",
+      random_block: "Random Block",
+      metric_blocks: "Unicode Blocks",
+      metric_chars: "Assigned Glyphs",
+      metric_pages: "Reference Pages",
+      spec_click_tip: "Hover to pause · Use controls below to copy or explore",
+      spec_prev: "Previous specimen",
+      spec_next: "Next specimen",
+      spec_copy: "Copy current specimen",
+      spec_jump: "Open in block",
+      strips_label: "CURATED CHAPTERS · QUICK ENTRY",
+      strips_tip: "Hover to preview · Click to explore",
+
+      ws_logo: "Glyph Atlas",
+      ws_back_title: "Back to landing page",
+      ws_search_ph: "Search official name, U+2192, 2190..21FF, or paste text to decompose…",
+      mode_grid: "Specimen Grid",
+      mode_chart: "16-Col Chart",
+      zoom_label: "Size",
+      inspector_toggle: "Inspector",
+      inspector_toggle_title: "Toggle character inspector panel",
+      sidebar_toggle_title: "Toggle blocks sidebar",
+
+      fav_nav: "★ Favorites",
+      recent_nav: "◷ Recent",
+      tab_cat: "By Category",
+      tab_plane: "Planes 0–16",
+      filter_blocks_ph: "Filter 342 blocks (name or hex)…",
+
+      loading: "Loading…",
+      empty_msg: "No matching characters or blocks",
+      empty_sub: "Try an official name (e.g. ARROW), a codepoint (U+2192), or paste any string to decompose.",
+      inspector_placeholder: "Click any glyph on the left to inspect typographic guides, cross-references, and code formats (double-click a tile or press Copy to copy).",
+
+      composer_pill: "Composer",
+      composer_pill_hint: "Shift+Click to add",
+      composer_label: "Composer",
+      composer_ph: "Combine multiple characters, emojis, or symbols here…",
+      composer_inspect: "Inspect All",
+      composer_back: "Backspace",
+      composer_clear: "Clear",
+      composer_copy: "Copy All",
+      composer_collapse: "Collapse",
+      composer_chars: "{n} chars",
+
+      pdf_modal_title: "CodeCharts.pdf Reference",
+      pdf_modal_sub: "Unicode Standard 17.0 Vector Page Render",
+      pdf_prev: "‹ Prev",
+      pdf_next: "Next ›",
+      pdf_loading: "Rendering high-resolution page from CodeCharts.pdf…",
+      pdf_error: "Unable to load PDF page. Ensure server.py is running.",
+
+      stage_subtitle: "{count} characters · CodeCharts.pdf p.{pRange}",
+      btn_local_pdf: "Source PDF",
+      btn_local_pdf_title: "Open local CodeCharts.pdf rendered page",
+      btn_web_pdf: "Official PDF ↗",
+      btn_web_pdf_title: "Open official chart {url}",
+      cell_title_tip: "U+{hex} {name} (Click to inspect · Double-click to copy · Shift+Click to stage)",
+      cell_add_title: "Add to composer",
+      cell_missing: "Missing",
+
+      fav_eyebrow: "PERSONAL COLLECTION",
+      fav_title: "★ Favorite Characters",
+      fav_sub: "{n} saved characters · Stored locally in browser",
+      rec_eyebrow: "CLIPBOARD HISTORY",
+      rec_title: "◷ Recently Copied",
+      rec_sub: "Last {n} copied characters",
+
+      search_eyebrow: "OMNI SEARCH RESULTS",
+      search_located: "Jumped to codepoint <code>U+{hex}</code> in <strong>{block}</strong>",
+      search_range_title: "Range U+{lo}..U+{hi}",
+      search_range_sub: "{n} assigned codepoints found",
+      search_decomp_title: "Text Decomposition ({n} chars)",
+      search_decomp_sub: "Decoded every codepoint in your input; click to inspect or double-click any cell to copy",
+      search_query_title: "Search “{q}”",
+      search_query_sub: "{n}{plus} named characters found",
+      search_matching_blocks: "Matching blocks:",
+
+      insp_guide_hide: "Hide Guides",
+      insp_guide_show: "Show Guides",
+      insp_font_default: "System",
+      insp_font_serif: "Serif",
+      insp_font_mono: "Mono",
+      insp_font_pdf: "PDF Page",
+      insp_subhead: "Section: {sub}",
+      insp_copy_char: "Copy Character",
+      insp_fav_on: "★ Favorited",
+      insp_fav_off: "☆ Favorite",
+      insp_add_comp: "+ Stage",
+      insp_open_local_pdf: "Verify in CodeCharts.pdf",
+      insp_page_num: "p.{p}",
+      insp_open_web_pdf: "Official Unicode PDF ↗",
+      insp_static_notice: "Static web hosting mode",
+      insp_static_btn: "Open official chart U{id}.pdf ↗",
+      insp_missing_hint: "Glyph missing in device/web font; check official PDF below",
+      insp_tab_copy: "Copy & Codes",
+      insp_tab_meta: "Notes & Refs",
+      insp_meta_empty: "No extra aliases, notes, or cross-references for this character.",
+
+      fmt_char: "Character",
+      fmt_char_ctrl: "(Control)",
+      fmt_cp: "Code Point",
+      fmt_dec: "Decimal",
+      fmt_html: "HTML Entity",
+      fmt_css: "CSS Escape",
+      fmt_js: "JS / Python",
+      fmt_utf8: "UTF-8 Bytes",
+      sec_aliases: "Aliases (=)",
+      sec_notes: "Notes (•)",
+      sec_decomp: "Decomposition",
+      sec_unihan: "Unihan Radical & Source",
+      sec_rs: "R/S {rs}",
+      sec_xrefs: "Cross-References (→)",
+
+      toast_copied: "Copied {text}",
+      toast_copied_cp: "Copied {ch} · U+{hex}",
+      toast_copied_only_cp: "Copied U+{hex}",
+      toast_copied_fmt: "Copied {label}: {val}",
+      toast_copied_comp: "Copied staged string ({n} chars)",
+      toast_added_comp: "Added to composer",
+      toast_fav_added: "Saved U+{hex} to favorites",
+      toast_fav_removed: "Removed U+{hex} from favorites",
+      toast_canvas_copied: "Copied from canvas: {ch}",
+      badge_copied: "Copied ✓",
+
+      font_ready: "Font ready: {f}",
+      font_loading: "Loading font: {f}…",
+      font_enabled: "Font active: {f}",
+
+      whatsnew_btn: "✦ What's New 17.0",
+      tools_menu: "Tools ▾",
+      tool_xray_title: "Text X-Ray",
+      tool_xray_desc: "Reveal & strip invisible chars and homoglyphs",
+      tool_fancy_title: "Fancy Text Generator",
+      tool_fancy_desc: "Convert text into 11 Unicode font styles",
+      tool_whatsnew_title: "What's New in Unicode 17.0",
+      tool_whatsnew_desc: "New scripts, CJK Ext J & 17.0 Emojis",
+      insp_share_link: "Share Link",
+      insp_export_icon: "Export Icon",
+      toast_link_copied: "Copied direct share URL",
+
+      xray_input_label: "Paste or type text to inspect:",
+      xray_ph: "Paste text containing ZWSP, NBSP, or Cyrillic homoglyphs like а/е/о…",
+      xray_sample: "Load Sample",
+      xray_clean_btn: "Strip Invisibles",
+      xray_copy_clean: "Copy Clean Text",
+      xray_stats: "{total} chars · {inv} invisible/control · {conf} mixed-script homoglyphs",
+      xray_empty: "Type or paste text above to inspect every codepoint; click any token to inspect in Atlas.",
+      xray_cleaned_toast: "Removed {n} invisible/control characters",
+      xray_tag_confusable: "Lookalike:{script}",
+
+      export_sub: "Export as crisp transparent PNG or vector SVG",
+      export_color: "Ink Color",
+      export_bg: "Backdrop",
+      export_bg_trans: "Transparent",
+      export_bg_paper: "Paper",
+      export_bg_dark: "Obsidian",
+      export_size: "Size",
+      export_scale: "Scale",
+      export_dl_png: "Download PNG",
+      export_dl_svg: "Download SVG",
+      export_downloaded: "Exported {file}",
+
+      fancy_label: "Enter Latin letters or digits (live conversion across 11 styles):",
+      fancy_ph: "Type something like Unicode 17.0...",
+      fancy_tip: "Click any style row to copy",
+
+      wn_lead: "Unicode 17.0 (2025) introduces 4 new scripts, CJK Unified Ideographs Extension J, and fresh pictographs & emojis:",
+      wn_sec_scripts: "4 Brand-New Scripts",
+      wn_sec_ext: "New CJK & Supplement Blocks",
+      wn_sec_emoji: "Featured 17.0 Emojis & Symbols (Click to copy)",
+      wn_open_block: "Explore →",
+
+      cat_featured: "Featured",
+      cat_punctuation_symbols: "Punctuation & Symbols",
+      cat_emoji_pictographs: "Emoji & Pictographs",
+      cat_math_arrows: "Math, Arrows & Tech",
+      cat_latin_european: "Latin, Greek & European",
+      cat_cjk_east_asia: "CJK & East Asia",
+      cat_cjk_extensions: "CJK Extensions A–J",
+      cat_middle_east_south_asia: "Middle East & South/SE Asia",
+      cat_ancient_historic: "Ancient & Historic",
+      cat_control_special: "Controls, Combining & Special",
+
+      plane_0: "Plane 00 · Basic Multilingual Plane",
+      plane_1: "Plane 01 · Supplementary Multilingual",
+      plane_2: "Plane 02 · Supplementary Ideographic",
+      plane_3: "Plane 03 · Tertiary Ideographic",
+      plane_14: "Plane 0E · Supplementary Special-purpose",
+      plane_15: "Plane 0F · Supplementary PUA-A",
+      plane_16: "Plane 10 · Supplementary PUA-B",
+
+      theme_switch_title: "Switch Theme (T)",
+      theme_name_light: "Xuan Paper",
+      theme_name_dark: "Obsidian Lead",
+      theme_name_blueprint: "Blueprint Cyan",
+      theme_name_sepia: "Pine Ink Sepia",
+      toast_theme_changed: "Theme: {theme}",
+
+      loupe_toggle: "⌖ Loupe",
+      loupe_toggle_title: "Toggle Cursor Magnifying Loupe (M)",
+      loupe_on: "Loupe mode ON: hovered tiles elevate & zoom",
+      loupe_off: "Loupe mode OFF",
+
+      bg_mode_label: "Backdrop",
+      bg_mode_vivid: "Vivid",
+      bg_mode_calm: "Calm",
+      bg_mode_off: "Minimal",
+
+      stage_filter_ph: "Filter this view (name/hex)…",
+      stage_filter_count: "Showing {count} of {total} entries",
+
+      tool_fontwall_title: "Type Specimen Wall",
+      tool_fontwall_desc: "Compare 8 font stacks & styles side-by-side",
+      tool_fontwall_stamp: "Type Specimen Wall",
+      tool_fontwall_sub: "Click any card to copy the sample text. Adjust size or type a phrase to compare font rendering.",
+      fw_sample_ph: "Type test text or keep current character…",
+      fw_size_label: "Size",
+      fw_system_ui: "System UI Sans",
+      fw_serif_cjk: "Editorial Serif / Songti",
+      fw_mono_code: "Monospace Coding Font",
+      fw_songti_print: "Classical Print Song",
+      fw_kai_calligraphy: "Calligraphic Kaiti / Cursive",
+      fw_heiti_bold: "Bold Display Sans",
+      fw_emoji_color: "Color Emoji Engine",
+      fw_legacy_fallback: "Classical Latin Serif",
+
+      tool_shortcuts_title: "Keyboard Shortcuts",
+      tool_shortcuts_desc: "Quick reference for keyboard navigation (?)",
+      tool_shortcuts_stamp: "Keyboard Shortcuts",
+      tool_shortcuts_sub: "Press single keys anywhere in the workspace (outside text inputs)",
+      sc_search: "Focus global search",
+      sc_nav: "Move selection across cells",
+      sc_copy: "Copy selected character",
+      sc_compose: "Append selected character to Composer",
+      sc_fav: "Toggle favorite on selected character",
+      sc_insp: "Toggle right Inspector drawer",
+      sc_loupe: "Toggle Cursor Loupe zoom mode",
+      sc_theme: "Cycle through 4 curated themes",
+      sc_view: "Toggle left Blocks sidebar",
+      sc_help: "Open this Shortcuts cheat sheet",
+      sc_esc: "Close active modal or reset search",
+
+      insp_fontwall_btn: "Compare in Type Specimen Wall",
+      insp_tags_label: "Custom Tags",
+      insp_tag_add: "+ Tag",
+      insp_tag_prompt: "Add tag name for this character (e.g. Math, UI, Arrows):",
+      fav_all_tags: "All ({n})",
+      fav_untagged: "Untagged",
+      fav_export_json: "Export JSON",
+      fav_import_json: "Import JSON",
+      fav_exported: "Exported {n} favorites & tags",
+      fav_imported: "Restored {n} favorites!",
+      fav_import_err: "Invalid favorites JSON file",
+
+      landing_fav_btn: "Favorites",
+      strips_view_all: "All 342 Blocks ⊞",
+      quick_try_label: "Try:",
+      spec_font_default: "Sans",
+      spec_font_serif: "Serif",
+      spec_font_mono: "Mono",
+      spec_fontwall_btn: "Aa Font Wall",
+      spec_fontwall_tip: "Compare across 8 fonts",
+      canvas_click_hint: "CLICK",
+
+      sidebar_atlas_btn: "⊞ 342-Block Visual Atlas",
+      sidebar_locate_title: "Locate active block",
+      sidebar_collapse_title: "Collapse / Expand all groups",
+      recent_blocks_label: "RECENT",
+
+      sub_anc_east_silk: "East Asia & Silk Road Historic",
+      sub_anc_egypt_neareast: "Egypt, Cuneiform & Near East",
+      sub_anc_med_euro: "Mediterranean & Old European",
+      sub_anc_brahmic: "Historic Brahmic & Indic",
+      sub_anc_num_other: "Historic Numerals & Isolates",
+      sub_me_semitic: "Arabic, Hebrew & Syriac",
+      sub_sa_indic: "Indic & South Asian Scripts",
+      sub_sea_island: "Thai, Tibetan, Khmer & Maritime",
+      sub_af_central: "Ethiopic, Mongolian & African",
+      sub_lat_main: "Latin Extended A–G",
+      sub_lat_greek: "Greek & Coptic",
+      sub_lat_cyrillic: "Cyrillic Family",
+      sub_lat_phonetic_other: "Phonetic, Celtic & Native Scripts",
+      sub_cjk_han: "Unified Han, Radicals & Strokes",
+      sub_cjk_jp: "Japanese Kana & Kanbun",
+      sub_cjk_kr: "Korean Hangul & Jamo",
+      sub_cjk_forms_other: "Compatibility, Bopomofo & Yi/Lisu",
+
+      atlas_title: "342-Block Visual Atlas",
+      atlas_menu_desc: "Browse & filter all Unicode blocks in cards",
+      atlas_sub: "Filter by script group or search ZH/EN names, hex ranges, and click any card to jump in",
+      atlas_search_ph: "Filter all blocks (e.g. Tangut, Math, Arab, 1FA70)…",
+      atlas_all_cats: "All ({n})",
+      atlas_count_info: "{shown} / {total} blocks",
+      sc_atlas: "Open 342-Block Visual Atlas",
+    },
+  };
+
+  let currentLang = "zh";
+  const listeners = new Set();
+
+  function loadInitialLang() {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved === "zh" || saved === "en") return saved;
+    } catch {}
+    const nav = (navigator.language || "").toLowerCase();
+    return nav.startsWith("zh") ? "zh" : "zh";
+  }
+
+  function t(key, vars = null) {
+    const table = DICT[currentLang] || DICT.zh;
+    let str = table[key] ?? DICT.zh[key] ?? key;
+    if (vars) {
+      for (const [k, v] of Object.entries(vars)) {
+        str = str.replaceAll(`{${k}}`, String(v));
+      }
+    }
+    return str;
+  }
+
+  function applyDomTranslations() {
+    document.documentElement.lang = currentLang === "zh" ? "zh-CN" : "en";
+    document.title = t("page_title");
+
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+      el.textContent = t(el.dataset.i18n);
+    });
+    document.querySelectorAll("[data-i18n-ph]").forEach((el) => {
+      el.placeholder = t(el.dataset.i18nPh);
+    });
+    document.querySelectorAll("[data-i18n-title]").forEach((el) => {
+      el.title = t(el.dataset.i18nTitle);
+    });
+  }
+
+  function setLang(lang) {
+    if (lang !== "zh" && lang !== "en") return;
+    currentLang = lang;
+    try {
+      localStorage.setItem(STORAGE_KEY, lang);
+    } catch {}
+    applyDomTranslations();
+    listeners.forEach((fn) => fn(lang));
+  }
+
+  function toggleLang() {
+    setLang(currentLang === "zh" ? "en" : "zh");
+  }
+
+  function getLang() {
+    return currentLang;
+  }
+
+  function onChange(fn) {
+    listeners.add(fn);
+    return () => listeners.delete(fn);
+  }
+
+  currentLang = loadInitialLang();
+
+  window.I18n = {
+    t,
+    getLang,
+    setLang,
+    toggleLang,
+    onChange,
+    applyDomTranslations,
+  };
+})();
